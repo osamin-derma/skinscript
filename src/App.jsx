@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
-import { loadBanks } from './lib/questions'
+import { loadBanks, loadBanksFromCache } from './lib/questions'
 import AuthScreen from './components/AuthScreen'
 import InstallPrompt from './components/InstallPrompt'
 import { supabase } from './lib/supabase'
@@ -785,6 +785,19 @@ export default function App() {
       .catch((e) => { if (!cancelled) setBankError(e) })
     return () => { cancelled = true }
   }, [session, banks])
+
+  // Warm-cache fast path: paint the question bank from the local IndexedDB
+  // cache immediately on launch, in PARALLEL with auth resolution, so a
+  // returning user isn't gated on the network/sign-in before the home screen
+  // appears. On a cache miss this does nothing and the auth-gated loader above
+  // fetches from Supabase as before.
+  useEffect(() => {
+    let cancelled = false
+    loadBanksFromCache(DATA_VERSION)
+      .then((b) => { if (!cancelled && b) { installBanks(b); setBanks((prev) => prev || b) } })
+      .catch(() => {})
+    return () => { cancelled = true }
+  }, [])
 
   // Dismiss the instant boot splash (Heartbeat Halo, painted from index.html)
   // once the first real screen is ready to show: the sign-in form (no session)

@@ -169,3 +169,15 @@ export async function loadBanks(dataVersion) {
   } catch { /* non-fatal */ }
   return resolveImageUrls(banks)
 }
+
+/**
+ * Cache-only load: returns the banks from the IndexedDB cache for this data
+ * version, or null on a miss. No network and no auth — safe to call at app
+ * start, in parallel with session resolution, so a returning user paints the
+ * home screen from cache instead of waiting for sign-in. A cache miss is left
+ * to loadBanks() (the auth-gated Supabase fetch).
+ */
+export async function loadBanksFromCache(dataVersion) {
+  const cached = await idbGet(`banks:${dataVersion}`)
+  return cached ? resolveImageUrls(cached) : null
+}

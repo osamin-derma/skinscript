@@ -218,7 +218,7 @@
     </div>
     <script>
       (function(){
-        var MIN=1200, HARD=4500, start=Date.now(), done=false;
+        var MIN=600, HARD=4500, start=Date.now(), done=false;
         function remove(){ var el=document.getElementById('boot-splash'); if(el&&el.parentNode) el.parentNode.removeChild(el); }
         function hide(){ if(done) return; done=true; var el=document.getElementById('boot-splash'); if(!el) return; el.classList.add('boot-hide'); setTimeout(remove, 650); }
         window.__hideBootSplash=function(){ var w=Math.max(0, MIN-(Date.now()-start)); setTimeout(hide, w); };
