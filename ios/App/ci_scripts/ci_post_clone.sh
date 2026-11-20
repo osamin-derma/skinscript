@@ -13,8 +13,9 @@
 set -e
 
 echo "▸ Installing Node (not preinstalled on Xcode Cloud images; Homebrew is)…"
-brew install node@20
-export PATH="$(brew --prefix node@20)/bin:$PATH"
+# Capacitor CLI 8.x requires Node >= 22, so install the current LTS (22), not 20.
+brew install node@22
+export PATH="$(brew --prefix node@22)/bin:$PATH"
 echo "node $(node -v) / npm $(npm -v)"
 
 # This script lives in ios/App/ci_scripts/. CI_PRIMARY_REPOSITORY_PATH is the
