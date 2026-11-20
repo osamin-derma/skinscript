@@ -35,4 +35,15 @@ echo "▸ Copying web build + native config into the iOS project…"
 # requires (automatic package resolution is disabled in CI).
 npx cap copy ios
 
+# Give each Xcode Cloud archive a UNIQUE, increasing build number so App Store
+# Connect never rejects it as a duplicate. CI_BUILD_NUMBER is Xcode Cloud's own
+# monotonic build number (10, 11, 12 …), always higher than the manual builds
+# (1–4) already uploaded. This only changes the number inside the ephemeral CI
+# checkout — the committed project.pbxproj (CURRENT_PROJECT_VERSION) is untouched.
+if [ -n "$CI_BUILD_NUMBER" ]; then
+  echo "▸ Setting CFBundleVersion to Xcode Cloud build number $CI_BUILD_NUMBER…"
+  sed -i '' "s/CURRENT_PROJECT_VERSION = [0-9][0-9]*;/CURRENT_PROJECT_VERSION = $CI_BUILD_NUMBER;/g" \
+    "$CI_PRIMARY_REPOSITORY_PATH/ios/App/App.xcodeproj/project.pbxproj"
+fi
+
 echo "✓ Post-clone complete."
