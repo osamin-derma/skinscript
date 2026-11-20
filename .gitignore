@@ -31,3 +31,9 @@ yarn-error.log*
 # Store reference screenshots carry the per-user watermark — keep local
 store/screenshots/*.png
 store/appstore/raw-*.png
+
+# Question-bank source JSON — the app loads questions from Supabase, not these
+# files. Kept on disk for the local seed/maintenance scripts, but must NOT live
+# in the repo (they are the protected content). subtopics.json stays tracked.
+src/data/*_master.json
+src/data/*.bak*
