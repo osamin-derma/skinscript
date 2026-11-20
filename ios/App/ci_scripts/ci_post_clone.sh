@@ -29,7 +29,10 @@ npm ci
 echo "▸ Building the web app…"
 npm run build
 
-echo "▸ Syncing web build + native config into the iOS project…"
-npx cap sync ios
+echo "▸ Copying web build + native config into the iOS project…"
+# `copy` (not `sync`) so we don't regenerate the committed SPM Package.swift —
+# it must stay consistent with the committed Package.resolved that Xcode Cloud
+# requires (automatic package resolution is disabled in CI).
+npx cap copy ios
 
 echo "✓ Post-clone complete."
