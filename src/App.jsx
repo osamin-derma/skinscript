@@ -175,7 +175,7 @@ function persistCategoryFilter(val) {
 const tomb = (t, kind, id) => ({ ...t, [kind]: (t?.[kind] || []).includes(id) ? t[kind] : [...(t?.[kind] || []), id] })
 const untomb = (t, kind, id) => (t?.[kind]?.includes(id) ? { ...t, [kind]: t[kind].filter((x) => x !== id) } : t)
 
-const DATA_VERSION = '2026-11-29-report-fixes'
+const DATA_VERSION = '2026-12-08-stw-image'
 const DATA_VERSION_KEY = 'skinscript-data-version'
 // Lightweight one-time announcement shown when students open the app (separate
 // from the data-version welcome/migration flow — it never wipes caches). Bump
